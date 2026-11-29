@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- ============ INFORMAÇÕES DA PÁGINA (aba do navegador, Google, redes sociais) ============ -->
+<title>Odontoclínica EC</title>
+<meta name="description" content="Estamos preparando algo especial para você.">
+<meta name="theme-color" content="#f5f5f0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Odontoclínica EC">
+<meta property="og:description" content="Estamos preparando algo especial para você.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- Dados para o Google entender que é uma empresa -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Odontoclínica EC",
+  "description": "Estamos preparando algo especial para você.",
+  "telephone": "+5531998309352",
+  "sameAs": ["https://instagram.com/odontoclinicaec"]
+}
+</script>
+
+<style>
+/* =====================================================================
+   1. CORES (mude aqui e o site inteiro muda)
+   ===================================================================== */
+:root {
+  --fundo: #f5f5f0;          /* cor de fundo do site */
+  --texto: #4a4a4a;          /* cor dos textos (e das seções escuras) */
+  --destaque: #8c7b6c;       /* cor dos botões e bolinhas numeradas */
+  --botao-texto: #111111;    /* cor do texto dentro dos botões */
+  --suave: color-mix(in srgb, var(--texto) 5%, var(--fundo));    /* fundo das seções "Serviços" e "Diferenciais" */
+  --linha: color-mix(in srgb, var(--texto) 16%, transparent);    /* cor das linhas divisórias */
+}
+
+/* =====================================================================
+   2. BASE (reset, fontes, links)
+   ===================================================================== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;  /* fonte dos textos */
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+h3, h2 { font-family: Georgia, serif; overflow-wrap: anywhere; }                  /* fonte dos títulos */
+p, li, summary { overflow-wrap: anywhere; }
+
+/* Acessibilidade: contorno ao navegar com a tecla Tab */
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; border-radius: 4px; }
+.skip { position: absolute; top: -60px; padding: 15px; background: var(--texto); color: var(--fundo); }
+.skip:focus { top: 10px; }
+
+/* =====================================================================
+   3. LAYOUT GERAL (larguras, espaçamentos, títulos de seção)
+   ===================================================================== */
+.miolo { max-width: 1400px; margin: auto; padding: 0 7%; }   /* limita a largura do conteúdo */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.duas > div:only-child { grid-column: 1 / -1; }
+
+section { padding: 72px 0; }                                  /* espaço vertical de cada seção */
+section > .miolo > h2, .miolo > div > h2 {
+  font-size: clamp(28px, 3.4vw, 44px);                        /* tamanho dos títulos de seção */
+  font-weight: 500; letter-spacing: -.5px; line-height: 1.15; margin: 0 0 32px;
+}
+
+/* =====================================================================
+   4. CABEÇALHO E MENU
+   ===================================================================== */
+header, footer {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 24px; padding: 28px 7%; border-bottom: 1px solid var(--linha);
+}
+.marca { font-family: Georgia, serif; font-size: 22px; overflow-wrap: anywhere; }   /* nome no topo */
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; justify-content: flex-end; }
+nav a { padding: 6px 0; }
+
+/* =====================================================================
+   5. HERO (primeira tela: título, texto, botão e foto)
+   ===================================================================== */
+.hero { padding: 96px 7% 72px; max-width: 1400px; margin: auto; }
+.selo { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 28px; }   /* "Em breve" */
+h1 {
+  font-size: clamp(40px, 6vw, 88px);                          /* tamanho do título principal */
+  font-weight: 500; letter-spacing: -2px; line-height: 1.05;
+  max-width: 1100px; margin: 0 0 28px; overflow-wrap: anywhere;
+}
+.descricao { font-size: clamp(17px, 2vw, 22px); line-height: 1.7; max-width: 750px; overflow-wrap: anywhere; margin: 0; }
+
+/* =====================================================================
+   6. BOTÕES E SETINHA
+   ===================================================================== */
+.botao {
+  display: inline-block; margin-top: 28px; padding: 18px 28px;
+  border-radius: 36px;                                        /* quanto mais alto, mais arredondado */
+  background: var(--destaque); color: var(--botao-texto);
+  font-size: 16px; font-weight: 600; text-align: center;
+}
+.seta { width: 1em; height: 1em; margin-left: .4em; vertical-align: -.14em; flex: none; }
+.selo-ini { width: 2.1rem; height: 2.1rem; flex: none; margin-right: .65rem; vertical-align: -.7em; }
+
+/* =====================================================================
+   7. FOTOS (foto grande do hero e fotos de seção)
+   ===================================================================== */
+.foto, .foto-secao { margin: 0; }
+.foto { margin-top: 56px; }
+.foto img, .foto-secao img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 16/9; object-fit: cover; border-radius: 20px;
+}
+.foto-secao img { aspect-ratio: 4/3; }
+figcaption { font-size: 12px; opacity: .8; margin-top: 8px; }
+figcaption a { text-decoration: underline; }
+
+/* =====================================================================
+   8. SERVIÇOS (cards)
+   ===================================================================== */
+.servicos { background: var(--suave); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+.card { background: var(--fundo); border: 1px solid var(--linha); border-radius: 18px; padding: 26px; }
+.card h3, .lista-dif h3 { font-size: 20px; margin: 14px 0 8px; }
+.card p, .lista-dif p { margin: 0; }
+.ico {                                                        /* quadradinho do ícone */
+  display: block; box-sizing: content-box; width: 26px; height: 26px; padding: 11px;
+  border-radius: 14px; background: color-mix(in srgb, var(--destaque) 16%, var(--fundo));
+  color: var(--texto); flex-shrink: 0;
+}
+
+/* =====================================================================
+   9. GALERIA DE FOTOS
+   ===================================================================== */
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 10px 7% 60px; }
+.galeria img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
+
+/* =====================================================================
+   10. SOBRE (fundo escuro)
+   ===================================================================== */
+.sobre { background: var(--texto); color: var(--fundo); }
+.sobre h2 { font-style: italic; font-weight: 400; }
+.sobre p { font-size: 18px; line-height: 1.8; white-space: pre-line; margin: 0 0 20px; }
+.sobre .foto-secao img { border-radius: 18px; }
+.sobre a:focus-visible { outline-color: var(--fundo); }
+
+/* =====================================================================
+   11. COMO FUNCIONA (lista numerada; os números são criados pelo CSS)
+   ===================================================================== */
+.lista-passos { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.lista-passos li { counter-increment: p; position: relative; padding: 0 0 26px 62px; }
+.lista-passos li::before {
+  content: counter(p); position: absolute; left: 0; top: 0;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--destaque); color: var(--botao-texto);
+  display: grid; place-items: center; font-weight: 700;
+}
+.lista-passos h3 { font-size: 20px; margin: 0 0 6px; }
+.lista-passos p { margin: 0; }
+
+/* =====================================================================
+   12. DIFERENCIAIS ("Por que escolher")
+   ===================================================================== */
+.diferenciais { background: var(--suave); }
+.lista-dif { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+.lista-dif li { display: flex; gap: 16px; align-items: flex-start; }
+.lista-dif h3 { margin-top: 0; }
+
+/* =====================================================================
+   12b. AVALIAÇÕES DO GOOGLE (carrossel de cards, mesmo estilo dos "Serviços")
+   ===================================================================== */
+.avaliacoes { background: var(--suave); }
+.av-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+.avaliacoes .av-topo h2 { margin: 0 0 8px; }
+.av-nota { margin: 0; }
+.av-nota a { text-decoration: underline; }
+
+/* setas: mesmo círculo dos ícones de redes sociais */
+.av-setas { display: flex; gap: 8px; }
+.av-setas button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid currentColor; border-radius: 50%;
+  background: none; color: inherit; cursor: pointer;
+}
+.av-setas button:disabled { opacity: .35; cursor: default; }
+.av-setas button:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; }
+.av-setas svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* faixa que rola de lado */
+.av-lista {
+  list-style: none; margin: 0; padding: 0 0 8px;
+  display: flex; gap: 22px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin;
+}
+.av-card { position: relative; flex: 0 0 min(360px, 85%); scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; transition: border-color .15s; }
+.av-card:hover, .av-card:focus-within { border-color: var(--destaque); }
+.av-quem { display: flex; align-items: center; gap: 14px; }
+.av-avatar {                                                  /* bolinha com a inicial (igual à numeração do "Como funciona") */
+  width: 42px; height: 42px; flex: none; border-radius: 50%;
+  background: var(--destaque); color: var(--botao-texto);
+  display: grid; place-items: center; font-weight: 700;
+}
+.av-card h3 { margin: 0; }
+.av-data { margin: 0; font-size: 13px; opacity: .8; }
+.av-estrelas { color: var(--destaque); letter-spacing: 3px; font-size: 18px; line-height: 1; }
+.av-texto { margin: 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.av-texto.aberto { display: block; }
+
+/* "Ler mais" fica por cima do link que cobre o card inteiro */
+.av-mais {
+  position: relative; z-index: 2; align-self: flex-start;
+  padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
+}
+.av-mais:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; border-radius: 4px; }
+.av-link { margin-top: auto; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+.av-link::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }   /* área clicável = card inteiro */
+.av-link:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-lista { scroll-behavior: auto; }
+  .av-card { transition: none; }
+}
+
+/* =====================================================================
+   13. FAQ (perguntas que abrem e fecham)
+   ===================================================================== */
+.faq details { border-top: 1px solid var(--linha); padding: 18px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--linha); }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+.faq p { margin: 12px 0 0; max-width: 760px; }
+
+/* =====================================================================
+   14. CHAMADA FINAL (fundo escuro com botão)
+   ===================================================================== */
+.chamada { background: var(--texto); color: var(--fundo); }
+.chamada .botao { background: var(--fundo); color: var(--texto); }
+.chamada a:focus-visible { outline-color: var(--fundo); }
+.chamada p { font-size: 18px; margin: 0; }
+
+/* =====================================================================
+   15. CONTATO
+   ===================================================================== */
+.contato .lista-contato { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 14px; }
+.lista-contato li { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.rot { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; min-width: 92px; }
+.lista-contato a { font-size: 20px; text-decoration: underline; }
+
+/* =====================================================================
+   16. ÍCONES DE REDES SOCIAIS (círculos no topo e no rodapé)
+   ===================================================================== */
+.redes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.redes a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%;
+  color: inherit; opacity: .9;
+}
+.redes a:hover, .redes a:focus-visible { opacity: 1; outline: 2px solid currentColor; outline-offset: 2px; }
+.redes svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* =====================================================================
+   17. RODAPÉ
+   ===================================================================== */
+footer { border: 0; border-top: 1px solid var(--linha); font-size: 12px; padding-top: 35px; padding-bottom: 35px; }
+.genesis { font-size: 11px; letter-spacing: 2px; }
+footer span { overflow-wrap: anywhere; }
+
+/* =====================================================================
+   18. BARRA DE VOTAÇÃO DA WEBFACTORY (pode apagar junto com o HTML dela)
+   ===================================================================== */
+.wf-voto {
+  font: 13px/1.4 system-ui, sans-serif; padding: 18px 7%; border-top: 1px solid rgba(127,127,127,.25);
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+}
+.wf-voto ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.wf-voto ol a {
+  display: inline-block; min-width: 30px; padding: 6px 0; text-align: center;
+  border: 1px solid currentColor; border-radius: 8px; opacity: .85; text-decoration: none;
+}
+.wf-voto ol a:hover, .wf-voto ol a:focus-visible { opacity: 1; background: currentColor; }
+.wf-voto ol a:hover span, .wf-voto ol a:focus-visible span { filter: invert(1); }
+.wf-voto small a { text-decoration: underline; }
+.wf-terceiro, .wf-original { flex-basis: 100%; text-align: center; opacity: .9; }
+.wf-original a { text-decoration: underline; }
+
+/* =====================================================================
+   19. ANIMAÇÃO DE ENTRADA
+   ===================================================================== */
+.entra { animation: entra .7s ease-out both; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+
+/* =====================================================================
+   20. RESPONSIVO (tablet e celular)
+   ===================================================================== */
+@media (max-width: 860px) {
+  .duas { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 600px) {
+  header { padding: 20px 6%; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .marca { font-size: 20px; }
+  nav { justify-content: flex-start; font-size: 13px; }
+  .hero { padding: 56px 6% 48px; }
+  h1 { font-size: 38px; letter-spacing: -1px; }
+  section { padding: 52px 0; }
+  .miolo { padding: 0 6%; }
+  footer { padding: 28px 6%; flex-wrap: wrap; }
+  .botao { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entra { animation: none; }
+}
+@media (max-width: 860px) {
+  .galeria { grid-template-columns: repeat(2, 1fr); }   /* tablet e celular: 2 por linha */
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- ============================ CABEÇALHO ============================ -->
+<header>
+  <a class="marca" href="#conteudo">Odontoclínica EC</a>
+
+  <!-- Menu: troque os textos ou os destinos (#id das seções) -->
+  <nav aria-label="Principal">
+    <a href="#servicos">Serviços</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <!-- Ícones WhatsApp e Instagram -->
+  <div class="redes" role="group" aria-label="Contatos no site">
+    <a href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Odontoclínica EC (abre em outra aba)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-.9-.4-1.9-1.4-2.3-2.3l.8-1-1-2z"/></svg>
+    </a>
+    <a href="https://instagram.com/odontoclinicaec" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Odontoclínica EC (abre em outra aba)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="entra hero">
+    <h1>Odontoclínica EC</h1>
+    <p class="descricao">✨Reabilitando sorrisos e transformando vidas.</p>
+
+    <a class="botao" href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Fale conosco<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+
+    <figure class="foto">
+      <img src="foto-pessoa-1.jpg" alt="Foto enviada por quem pediu o site" width="1600" height="1200" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ============================ SERVIÇOS ============================ -->
+  <!-- Para adicionar um serviço, copie um <article class="card"> inteiro -->
+  <section class="servicos" id="servicos" aria-labelledby="t-servicos">
+    <div class="miolo">
+      <h2 id="t-servicos">O que fazemos</h2>
+      <div class="cards">
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z"/><path d="M12 5.5l3 1.5"/></svg>
+          <h3>Reabilitação Oral</h3>
+          <p>Devolvemos a dignidade, autoestima e saúde do sorriso com tratamentos completos.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+          <h3>Estética Dental</h3>
+          <p>Lentes de contato e facetas que unem naturalidade, equilíbrio e um sorriso renovado.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z"/><path d="M12 5.5l3 1.5"/></svg>
+          <h3>Implantes</h3>
+          <p>Recupere a função e a confiança. Sorrir sem medo é possível com implantes dentários.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z"/><path d="M12 5.5l3 1.5"/></svg>
+          <h3>Ortodontia Invisível</h3>
+          <p>Alinhe seu sorriso sem fios ou bráquetes. Discreto, confortável e eficiente.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GALERIA ============================ -->
+  <!-- Troque o src pelo nome das suas fotos (precisam estar na mesma pasta deste arquivo) -->
+  <section class="galeria" aria-label="Fotos">
+    <figure><img src="foto-pessoa-2.jpg" alt="Foto do Instagram @odontoclinicaec" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+    <figure><img src="foto-pessoa-3.jpg" alt="Foto do Instagram @odontoclinicaec" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+    <figure><img src="foto-pessoa-4.jpg" alt="Foto do Instagram @odontoclinicaec" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+    <figure><img src="foto-ig-1.jpg" alt="Foto do Instagram @odontoclinicaec" width="1080" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><img src="odonto-1.jpg" alt="Foto do Instagram @odontoclinicaec" width="1080" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><img src="foto-ig-8.jpg" alt="Foto do Instagram @odontoclinicaec" width="1080" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><img src="odonto-3.jpg" alt="Foto do Instagram @odontoclinicaec" width="1080" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><img src="odonto-5.jpg" alt="Foto do Instagram @odontoclinicaec" width="1080" height="1080" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <!-- ============================ SOBRE ============================ -->
+  <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="duas miolo">
+      <div>
+        <h2 id="t-sobre">Sofisticação e acolhimento</h2>
+        <p>Cada sorriso é único, e o nosso cuidado também. ❤️<br><br>
+        Acreditamos que um atendimento de qualidade vai muito além de um tratamento: envolve acolhimento, confiança e atenção aos detalhes.
+        Por isso, oferecemos um cuidado personalizado, pensado especialmente para você, com carinho, excelência e dedicação em cada etapa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ AVALIAÇÕES DO GOOGLE ============================ -->
+  <!-- Os cards são criados pelo script no fim do arquivo (lista "avaliacoes") -->
+  <section class="avaliacoes" id="avaliacoes" aria-labelledby="t-av">
+    <div class="miolo">
+      <div class="av-topo">
+        <div>
+          <h2 id="t-av">O que dizem nossos pacientes</h2>
+          <!-- Troque a nota e o link pela página real da clínica no Google -->
+          <p class="av-nota">Nota <strong>5</strong> no Google ·
+            <a href="https://www.google.com/search?sca_esv=2e8bf1081b5712cb&rlz=1C1GCQK_enBR1236BR1236&cs=0&output=search&kgmid=/g/11nxc53j8p&q=Odontoclinica&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&source=sh/x/loc/uni/m1/1&kgs=0d1add37dcf20ba5&utm_source=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie,sh/x/loc/uni/m1/1#sv=CAESzAEKuAEStQEKd0FERGJXZWJob3JucmhSa1hVUDNUOFFWdkdWRFNhbkJOV2piTXRZaHFyTzE2RWd5ZnZQbXVfZTM4OTRrbDIyOWZ2bkc1TW9PaEk4Rll4RjVDTWpjWjdaYWhvU1FLUFFHUmFndXRwMWxnc1MyWTV4TVZMNnJmQkRFEhZjeno2YW80cmtvQ0c0dy01dGN1cEJBGiJBSE4wRTdFXzBpVks3NWUzdUFHTUpYS0FvRF9vRGFGcTVBEgQ4MDUxGgEzKgAwADgBQAAYACCFgsLuCEoCEAE" target="_blank" rel="noopener noreferrer">ver todas as avaliações</a></p>
+        </div>
+        <div class="av-setas">
+          <button type="button" id="av-ant" aria-label="Avaliações anteriores">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" id="av-prox" aria-label="Próximas avaliações">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="av-lista" id="av-lista"></ul>
+    </div>
+  </section>
+
+  <!-- ============================ COMO FUNCIONA ============================ -->
+  <!-- Os números 1, 2, 3 são automáticos: basta adicionar/remover <li> -->
+  <section class="passos" id="como-funciona" aria-labelledby="t-passos">
+    <div class="duas miolo">
+      <div>
+        <h2 id="t-passos">Como funciona</h2>
+        <ol class="lista-passos">
+          <li>
+            <h3>Agende sua avaliação</h3>
+            <p>Entre em contato pelo WhatsApp para iniciar seu tratamento.</p>
+          </li>
+          <li>
+            <h3>Diagnóstico personalizado</h3>
+            <p>Analisamos suas necessidades para criar o melhor plano.</p>
+          </li>
+          <li>
+            <h3>Transformação do sorriso</h3>
+            <p>Executamos o tratamento com dedicação e excelência.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DIFERENCIAIS ============================ -->
+  <section class="diferenciais" aria-labelledby="t-dif">
+    <div class="miolo">
+      <h2 id="t-dif">Por que escolher</h2>
+      <ul class="lista-dif">
+        <li>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><h3>Design sofisticado</h3><p>Ambiente e identidade visual que transmitem elegância e aconchego.</p></div>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><h3>Atendimento humanizado</h3><p>Cuidamos de cada sorriso com carinho, confiança e amor.</p></div>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><h3>Resultados naturais</h3><p>Naturalidade e equilíbrio em cada procedimento estético.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <!-- Para adicionar pergunta, copie um <details> inteiro -->
+  <section class="faq" id="faq" aria-labelledby="t-faq">
+    <div class="miolo">
+      <h2 id="t-faq">Dúvidas frequentes</h2>
+      <details>
+        <summary>Como agendar?</summary>
+        <p>Clique no botão do WhatsApp para falar diretamente com a clínica.</p>
+      </details>
+      <details>
+        <summary>Onde fica a clínica?</summary>
+        <p>Av. General Carlos Guedes, nº206, Planalto, Belo Horizonte.</p>
+      </details>
+        <details>
+        <summary>Quais outros serviços realizamos?</summary>
+        <p>Nossa clínica conta com especialistas em <strong>Implantodontia, Endodontia e Ortodontia</strong>, oferecendo atendimento especializado para cuidar da sua saúde bucal e transformar o seu sorriso. Além dessas especialidades, realizamos diversos outros procedimentos odontológicos, sempre buscando proporcionar o melhor cuidado para você.
+        <br><br>Quer conhecer todos os procedimentos disponíveis? <strong>Entre em contato conosco pelo WhatsApp!</strong> Nossa equipe terá prazer em esclarecer suas dúvidas e apresentar todas as opções de tratamento disponíveis.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================ CHAMADA FINAL ============================ -->
+  <section class="chamada" id="chamada" aria-labelledby="t-chamada">
+    <div class="duas miolo">
+      <div>
+        <h2 id="t-chamada">Pronto para transformar seu sorriso?</h2>
+        <p>Agende sua avaliação e descubra o melhor investimento para sua autoestima.</p>
+        <a class="botao" href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Fale conosco<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTATO ============================ -->
+  <section class="contato" id="contato" aria-labelledby="t-contato">
+    <div class="miolo">
+      <h2 id="t-contato">Fale com a gente</h2>
+      <ul class="lista-contato">
+        <li><span class="rot">WhatsApp</span>
+          <a href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">(31) 99830-9352</a></li>
+        <li><span class="rot">Telefone</span>
+          <a href="tel:+5531998309352">(31) 99830-9352</a></li>
+        <li><span class="rot">Instagram</span>
+          <a href="https://instagram.com/odontoclinicaec" target="_blank" rel="noopener noreferrer">@odontoclinicaec</a></li>
+      </ul>
+      <a class="botao" href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Fale conosco<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ RODAPÉ ============================ -->
+<footer>
+  <span>Odontoclínica EC</span>
+
+  <div class="redes" role="group" aria-label="Contatos no site">
+    <a href="https://wa.me/5531998309352?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20Odontocl%C3%ADnica%20EC%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Odontoclínica EC (abre em outra aba)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-.9-.4-1.9-1.4-2.3-2.3l.8-1-1-2z"/></svg>
+    </a>
+    <a href="https://instagram.com/odontoclinicaec" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Odontoclínica EC (abre em outra aba)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+    </a>
+  </div>
+
+  <a class="genesis" href="https://genesisinnovation.io" rel="noopener noreferrer">Powered by GENESIS ↗</a>
+</footer>
+
+<!-- ============================ SCRIPT DAS AVALIAÇÕES ============================ -->
+<script>
+  // ====== EDITE AQUI ======
+  // Link de cada avaliação: no Google Maps, abra a página da clínica > Avaliações >
+  // três pontinhos da avaliação > "Compartilhar".
+  // Os itens abaixo são só exemplos de formato: troque pelos dados reais.
+  const avaliacoes = [
+    { nome: "Daniel", data: "há 3 meses", nota: 5,
+      texto: "Excelente clínica! Atendimento impecável desde a recepção até a consulta. A equipe é muito atenciosa, os profissionais são extremamente competentes e explicam tudo com calma, transmitindo muita confiança. O ambiente é moderno, limpo e bem organizado. O tratamento foi realizado com muito cuidado e o resultado ficou excelente. Recomendo de olhos fechados para quem procura um atendimento de qualidade e profissionais realmente dedicados. Com certeza voltarei quando precisar!",
+      link: "https://share.google/nAuZ3o17zTJKjRlQY" },
+    { nome: "Sônia", data: "há 1 mês", nota: 5,
+      texto: "Estou encantada com a equipe da Odontoclinica, recomendo e não saio mais de lá. Serviço excelente e atendimento super agradável, desde a recepção que não podia deixar de elogiar.Segundo exemplo de avaliação.",
+      link: "https://share.google/UooutCvPSWFhlAyud" },
+    { nome: "Italo", data: "há 5 anos", nota: 5,
+      texto: "Gostei bastante do atendimento com profissionais super atenciosos e dedicados. Fiz um clareamento nos dentes que teve um ótimo resultado em pouco tempo. Além disso, fiz alguns procedimentos estéticos como limpeza de pele e massagem relaxante que fiquei bastante satisfeito com o serviço.",
+      link: "https://share.google/8rwYnKYfWCgWnU6HO" },
+    { nome: "Marcos", data: "há 1 ano", nota: 5,
+      texto: "O ateclínica top, gostei do atendimento da dra.Elita e da recepção da Gladis, educadas, simpáticas, pontuais com agendamentos e com meu tratamento, fiquei satisfeito e recomendo.ndimento da Dra. Nayara, em especial, é maravilhoso. A melhor dentista que já fui (e já fui acompanhada por várias). Além de ótima profissional, é muito querida e empática. Quero sempre realizar o que for necessário com ela agora, me passou muita confiança.",
+      link: "https://share.google/5MuEBXzHZWntc2GPO" }
+  ];
+  // ========================
+
+  (function () {
+    const lista = document.getElementById("av-lista");
+    const ant = document.getElementById("av-ant");
+    const prox = document.getElementById("av-prox");
+    const SETA = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+
+    function criarCard(a) {
+      const li = document.createElement("li");
+      li.className = "card av-card";
+
+      const quem = document.createElement("div");
+      quem.className = "av-quem";
+      const avatar = document.createElement("span");
+      avatar.className = "av-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = a.nome.trim().charAt(0).toUpperCase();
+      const dados = document.createElement("div");
+      const nome = document.createElement("h3");
+      nome.textContent = a.nome;
+      const data = document.createElement("p");
+      data.className = "av-data";
+      data.textContent = a.data;
+      dados.append(nome, data);
+      quem.append(avatar, dados);
+
+      const estrelas = document.createElement("div");
+      estrelas.className = "av-estrelas";
+      estrelas.setAttribute("role", "img");
+      estrelas.setAttribute("aria-label", a.nota + " de 5 estrelas");
+      estrelas.textContent = "★".repeat(a.nota) + "☆".repeat(5 - a.nota);
+
+      const texto = document.createElement("p");
+      texto.className = "av-texto";
+      texto.textContent = a.texto;
+
+      const link = document.createElement("a");
+      link.className = "av-link";
+      link.href = a.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "Ver a avaliação de " + a.nome + " no Google (abre em outra aba)");
+      link.innerHTML = "Ver no Google" + SETA;   // SETA é um texto fixo definido acima
+
+      li.append(quem, estrelas, texto, link);
+
+      // "Ler mais" só aparece se o texto passar de 5 linhas
+      requestAnimationFrame(function () {
+        if (texto.scrollHeight > texto.clientHeight + 1) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "av-mais";
+          btn.textContent = "Ler mais";
+          btn.setAttribute("aria-expanded", "false");
+          btn.addEventListener("click", function () {
+            const aberto = texto.classList.toggle("aberto");
+            btn.textContent = aberto ? "Ler menos" : "Ler mais";
+            btn.setAttribute("aria-expanded", String(aberto));
+          });
+          li.insertBefore(btn, link);
+        }
+      });
+      return li;
+    }
+
+    avaliacoes.forEach(function (a) { lista.append(criarCard(a)); });
+
+    // Setas: avançam quase uma "tela" e desativam nas pontas
+    function atualizarSetas() {
+      ant.disabled = lista.scrollLeft <= 2;
+      prox.disabled = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 2;
+    }
+    ant.addEventListener("click", function () { lista.scrollBy({ left: -lista.clientWidth * 0.8 }); });
+    prox.addEventListener("click", function () { lista.scrollBy({ left: lista.clientWidth * 0.8 }); });
+    lista.addEventListener("scroll", atualizarSetas, { passive: true });
+    window.addEventListener("resize", atualizarSetas);
+    atualizarSetas();
+  })();
+</script>
+
+
+
+</body>
+</html>
